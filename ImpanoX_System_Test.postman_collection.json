@@ -1,0 +1,258 @@
+{
+	"info": {
+		"name": "ImpanoX Full System Test",
+		"description": "Comprehensive test suite for ImpanoX. Use the 'Run Collection' feature to test everything in order.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Location Hierarchy (Province to Village)",
+			"item": [
+				{
+					"name": "1.1 Create Province",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.globals.set(\"prov_id\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Kigali City\",\n  \"code\": \"PROV-KGL\",\n  \"locationType\": \"PROVINCE\",\n  \"parent\": null\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": "http://localhost:8080/api/locations"
+					}
+				},
+				{
+					"name": "1.2 Create District",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.globals.set(\"dist_id\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Gasabo\",\n  \"code\": \"DIST-GSB\",\n  \"locationType\": \"DISTRICT\",\n  \"parent\": { \"id\": \"{{prov_id}}\" }\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": "http://localhost:8080/api/locations"
+					}
+				},
+				{
+					"name": "1.3 Create Sector",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.globals.set(\"sect_id\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Remera\",\n  \"code\": \"SECT-REM\",\n  \"locationType\": \"SECTOR\",\n  \"parent\": { \"id\": \"{{dist_id}}\" }\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": "http://localhost:8080/api/locations"
+					}
+				},
+				{
+					"name": "1.4 Create Cell",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.globals.set(\"cell_id\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Rukiri I\",\n  \"code\": \"CELL-RUK\",\n  \"locationType\": \"CELL\",\n  \"parent\": { \"id\": \"{{sect_id}}\" }\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": "http://localhost:8080/api/locations"
+					}
+				},
+				{
+					"name": "1.5 Create Village",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.globals.set(\"village_id\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Umucyo Village\",\n  \"code\": \"VILL-UMC\",\n  \"locationType\": \"VILLAGE\",\n  \"parent\": { \"id\": \"{{cell_id}}\" }\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": "http://localhost:8080/api/locations"
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Skills Setup",
+			"item": [
+				{
+					"name": "Create Technical Skill",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.globals.set(\"skill_sb_id\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Java Spring Boot\",\n  \"code\": \"SKILL-SB\",\n  \"category\": \"TECHNICAL\",\n  \"description\": \"Backend development with Spring Boot framework\",\n  \"isCore\": true\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": "http://localhost:8080/api/skills"
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Employee Creation (Real Names)",
+			"item": [
+				{
+					"name": "3.1 Create Kayigire Jessy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.globals.set(\"jessy_id\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Kayigire\",\n  \"lastName\": \"Jessy\",\n  \"email\": \"jessy.kayigire@gmail.com\",\n  \"code\": \"EMP-KJ-001\",\n  \"hireDate\": \"2024-01-15\",\n  \"jobTitle\": \"UI/UX Designer\",\n  \"location\": { \"id\": \"{{village_id}}\" }\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": "http://localhost:8080/api/employees"
+					}
+				},
+				{
+					"name": "3.2 Create Nikita Jade",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.globals.set(\"nikita_id\", jsonData.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Nikita\",\n  \"lastName\": \"Jade\",\n  \"email\": \"nikita.jade@gmail.com\",\n  \"code\": \"EMP-NJ-002\",\n  \"hireDate\": \"2024-02-10\",\n  \"jobTitle\": \"Project Manager\",\n  \"location\": { \"id\": \"{{village_id}}\" }\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": "http://localhost:8080/api/employees"
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Linking & Verification",
+			"item": [
+				{
+					"name": "Link Skill to Jessy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"employee\": { \"id\": \"{{jessy_id}}\" },\n  \"skill\": { \"id\": \"{{skill_sb_id}}\" },\n  \"proficiencyLevel\": \"EXPERT\",\n  \"code\": \"KJ-SB-001\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": "http://localhost:8080/api/employee-skills"
+					}
+				},
+				{
+					"name": "Search Employees in Kigali City (Chain Test)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/api/employees/by-location-name/Kigali City"
+					}
+				},
+				{
+					"name": "Search Employees in Village",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8080/api/employees/by-location-name/Umucyo Village"
+					}
+				}
+			]
+		}
+	]
+}
